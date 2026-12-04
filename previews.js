@@ -67,12 +67,10 @@ window.STROKES_PREVIEWS = {
  "The New Abnormal::Not the Same Anymore": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/e2/b8/19e2b831-779b-81d0-ddfb-9ee2a5e1f4fa/mzaf_12305521313965738206.plus.aac.p.m4a",
  "The New Abnormal::Ode to the Mets": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9b/dc/42/9bdc424c-025e-d5a8-c4f9-f6d32f5b2ce3/mzaf_14688292383030677565.plus.aac.p.m4a",
  "Reality Awaits::Psycho Shit": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/d3/cd/2ed3cd23-8879-b86c-c185-0eae298aa173/mzaf_8761067296055246856.plus.aac.p.m4a",
- "Reality Awaits::Dine N\u2019Dash": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/74/ad/fa74ad23-683a-92ef-8342-6c7108e1d07b/mzaf_17652323848665200726.plus.aac.p.m4a",
  "Reality Awaits::Lonely in the Future": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e8/36/b9/e836b9e3-1ead-7e07-d568-13b3f65f1d93/mzaf_4894394463823184747.plus.aac.p.m4a",
  "Reality Awaits::Falling out of Love": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/6e/c5/656ec50a-d229-fc84-ca09-e4b377a9ca8b/mzaf_6147941282512986935.plus.aac.p.m4a",
  "Reality Awaits::Going to Babble On": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/09/50/260950eb-980c-099b-ea7a-e581625cc188/mzaf_11926562131095524106.plus.aac.p.m4a",
  "Reality Awaits::Going Shopping": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/13/55/d3/1355d3df-622c-cf64-80d3-f53893567717/mzaf_10358119177503302652.plus.aac.p.m4a",
- "Reality Awaits::Liar\u2019s Remorse": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/c9/4e/f0c94e3b-088d-77fd-18a2-8c437156cdb5/mzaf_2650755066185535891.plus.aac.p.m4a",
  "Reality Awaits::The Fruits of Conquest": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/c1/f2/8ac1f25e-15d6-2916-5736-f8dedd0fc184/mzaf_1185325071467015998.plus.aac.p.m4a",
  "Reality Awaits::Tyrants of the Mellow Moon": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/03/ec/9403ece7-3af3-6bae-e364-a2126068a3b9/mzaf_10965714101536946153.plus.aac.p.m4a"
 };

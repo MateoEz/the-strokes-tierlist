@@ -406,7 +406,7 @@ h2{
     <span class="header-label">TIER LIST</span>
     <div class="header-rule"></div>
   </div>
-  <p class="header-sub">7 discos · 75 canciones · no hay excusas</p>
+  <p class="header-sub">8 discos · 78 canciones · no hay excusas</p>
 </header>
 
 <main>
@@ -436,11 +436,12 @@ const albums = [
 ["First Impressions of Earth",["You Only Live Once","Juicebox","Heart in a Cage","Razorblade","On the Other Side","Vision of Division","Ask Me Anything","Electricityscape","Killing Lies","Fear of Sleep","15 Minutes","Ize of the World","Evening Sun","Red Light"]],
 ["Angles",["Machu Picchu","Under Cover of Darkness","Two Kinds of Happiness","You're So Right","Taken for a Fool","Games","Call Me Back","Gratisfaction","Metabolism","Life Is Simple in the Moonlight"]],
 ["Comedown Machine",["Tap Out","All the Time","One Way Trigger","Welcome to Japan","80's Comedown Machine","50/50","Slow Animals","Partners in Crime","Chances","Happy Ending","Call It Fate, Call It Karma"]],
+["Future Present Past",["Drag Queen","OBLIVIUS","Threat of Joy"]],
 ["The New Abnormal",["The Adults Are Talking","Selfless","Brooklyn Bridge to Chorus","Bad Decisions","Eternal Summer","At the Door","Why Are Sundays So Depressing","Not the Same Anymore","Ode to the Mets"]],
 ["Reality Awaits",["Psycho Shit","Dine N'Dash","Lonely in the Future","Falling out of Love","Going to Babble On","Going Shopping","Liar's Remorse","The Fruits of Conquest","Tyrants of the Mellow Moon"]]
 ];
 const tiers=[["S","Obras maestras"],["A","Excelentes"],["B","Muy buenos"],["C","Zafan"],["D","Los más flojos"]];
-const hues=[10,200,30,285,335,150,50];
+const hues=[10,200,30,285,335,185,150,50];
 const all=albums.flatMap(([album,songs],i)=>songs.map(song=>({song,album,id:album+"::"+song,h:hues[i]})));
 
 /* ---------- Guardado ---------- */

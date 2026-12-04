@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Strokes — Tierlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0d0a;
+  --surface:#191510;
+  --surface2:#221e18;
+  --text:#ede0c4;
+  --muted:#a09280;
+  --line:#2e2820;
+  --red:#c0392b;
+  --cream:#ede0c4;
+  --ochre:#c9a230;
+  --accent:#c0392b
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font:14px/1.5 'Special Elite',serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Film grain overlay */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9999;
+  opacity:.055;
+  mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat;
+  background-size:200px
+}
+
+/* Red banner strip */
+.top-strip{height:5px;background:var(--red);width:100%}
+
+/* ---- HEADER ---- */
+header{
+  max-width:1240px;
+  margin:0 auto;
+  padding:36px 24px 22px;
+}
+.header-name{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(58px,10vw,112px);
+  letter-spacing:3px;
+  line-height:.88;
+  color:var(--cream);
+  font-weight:400;
+  text-transform:uppercase;
+}
+.header-name em{color:var(--red);font-style:normal}
+.header-desc{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:14px;
+}
+.header-rule{
+  flex:1;
+  height:2px;
+  background:linear-gradient(to right,var(--red),var(--ochre) 35%,transparent);
+}
+.header-label{
+  font-family:'Anton',sans-serif;
+  font-size:22px;
+  letter-spacing:7px;
+  color:var(--ochre);
+  font-weight:400;
+  flex-shrink:0;
+}
+.header-sub{
+  margin-top:10px;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* ---- MAIN ---- */
+main{max-width:1240px;margin:auto;padding:0 24px 100px}
+
+/* ---- TOOLBAR ---- */
+.toolbar{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  align-items:center;
+  padding:14px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin-bottom:28px;
+}
+button,select,input{font:inherit}
+button{
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:0;
+  padding:7px 14px;
+  cursor:pointer;
+  font-family:'Special Elite',serif;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  transition:border-color .12s,color .12s;
+}
+button:hover{border-color:var(--red);color:var(--cream)}
+button.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.vol{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.vol input{accent-color:var(--red);width:80px}
+.net{color:var(--red);font-size:10px;letter-spacing:.5px}
+.progress{
+  margin-left:auto;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* ---- TIERS ---- */
+#tiers{margin-top:0}
+.tier{
+  display:grid;
+  grid-template-columns:88px 1fr;
+  min-height:92px;
+  border:1px solid var(--line);
+  margin:5px 0;
+  background:var(--surface);
+  overflow:hidden;
+}
+.tier-label{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Anton',sans-serif;
+  font-size:46px;
+  color:#0f0d0a;
+  font-weight:400;
+  flex-shrink:0;
+}
+
+/* Rough-cut clip-paths — each tier slightly different for the hand-made look */
+.tier[data-tier="S"] .tier-label{background:#c0392b;clip-path:polygon(0% 0%,100% 3%,98% 97%,0% 100%)}
+.tier[data-tier="A"] .tier-label{background:#d4890a;clip-path:polygon(0% 2%,100% 0%,100% 100%,2% 98%)}
+.tier[data-tier="B"] .tier-label{background:#c9a230;clip-path:polygon(0% 0%,98% 2%,100% 100%,0% 98%)}
+.tier[data-tier="C"] .tier-label{background:#4a7a52;clip-path:polygon(2% 0%,100% 0%,100% 98%,0% 100%);color:var(--cream)}
+.tier[data-tier="D"] .tier-label{background:#2a4e8c;clip-path:polygon(0% 3%,100% 0%,98% 100%,2% 97%);color:var(--cream)}
+
+.tier-menu [data-t="S"]{background:#c0392b}
+.tier-menu [data-t="A"]{background:#d4890a}
+.tier-menu [data-t="B"]{background:#c9a230}
+.tier-menu [data-t="C"]{background:#4a7a52;color:var(--cream)!important}
+.tier-menu [data-t="D"]{background:#2a4e8c;color:var(--cream)!important}
+
+.tier-content{
+  padding:9px;
+  display:flex;
+  gap:7px;
+  align-content:flex-start;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  min-height:90px;
+}
+.tier-content.over,.pool.over{
+  outline:2px dashed var(--red);
+  outline-offset:-4px;
+  background:#1a1008;
+}
+
+/* ---- SONG CARD ---- */
+.song{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--surface2);
+  border:1px solid #352e24;
+  border-radius:0;
+  padding:5px 2px 5px 5px;
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+  max-width:100%;
+  font-size:12px;
+  overflow:hidden;
+  transition:border-color .12s,background .12s;
+}
+.song:hover{border-color:var(--muted)}
+.song:active{cursor:grabbing}
+.song.playing,.song.loading{border-color:var(--red);background:#1f1008}
+.song.dragging{opacity:.4}
+.cover{
+  position:relative;flex:none;width:42px;height:42px;
+  overflow:hidden;background:hsl(var(--h) 25% 14%);
+  display:grid;place-items:center;border-radius:0;
+}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ph{font-size:9px;font-weight:800;letter-spacing:1px;color:hsl(var(--h) 40% 65%)}
+.ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);opacity:0;transition:opacity .12s}
+.ov>*{grid-area:1/1}.ov svg{width:18px;height:18px;fill:#fff}
+.song:hover .ov,.song.playing .ov,.song.loading .ov{opacity:1}
+.i-pause,.spin,.song.playing .i-play,.song.loading .i-play{display:none}
+.song.playing .i-pause,.song.loading .spin{display:block}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.meta{min-width:0;max-width:180px;line-height:1.2}
+.meta .t{display:block;font-weight:700;color:var(--cream);font-size:12px;font-family:'Special Elite',serif}
+.meta small{display:block;color:var(--muted);font-size:9px;margin-top:3px;letter-spacing:1px;text-transform:uppercase}
+.more{flex:none;align-self:stretch;background:none;border:0;padding:0 6px;color:var(--muted);font-size:18px;line-height:1}
+.more:hover{color:var(--cream)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:2px}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s linear}
+
+/* ---- TIER MENU ---- */
+.tier-menu{
+  position:absolute;z-index:50;display:none;gap:4px;
+  background:var(--surface2);border:1px solid var(--line);
+  border-radius:0;padding:5px;
+  box-shadow:4px 4px 0 rgba(0,0,0,.6);
+}
+.tier-menu.open{display:flex}
+.tier-menu button{
+  padding:5px 10px;font-weight:800;color:#0f0d0a;
+  border:2px solid transparent;border-radius:0;
+  font-family:'Anton',sans-serif;font-size:20px;letter-spacing:1px;
+}
+.tier-menu [data-t="P"]{
+  background:var(--surface);color:var(--text);
+  border-color:var(--line);
+  font-family:'Special Elite',serif;font-size:12px;letter-spacing:1px;font-weight:400;
+}
+.tier-menu button.cur{border-color:#fff}
+
+/* ---- TOAST ---- */
+.toast{
+  position:fixed;left:50%;bottom:22px;
+  transform:translate(-50%,20px);
+  background:var(--surface2);border:1px solid var(--line);
+  padding:10px 14px;border-radius:0;
+  font-size:11px;opacity:0;pointer-events:none;
+  transition:.2s;z-index:60;max-width:90vw;letter-spacing:1px;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---- POOL SECTION ---- */
+h2{
+  font-family:'Anton',sans-serif;
+  font-size:30px;letter-spacing:4px;font-weight:400;
+  color:var(--ochre);
+  margin:36px 0 10px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:8px;
+  text-transform:uppercase;
+}
+.pool{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:12px;
+  display:flex;flex-wrap:wrap;gap:7px;min-height:100px;
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.filters input,.filters select{
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--line);border-radius:0;
+  padding:8px 10px;font-family:'Special Elite',serif;font-size:11px;letter-spacing:1px;
+}
+.filters input::placeholder{color:var(--muted)}
+.hint{color:var(--muted);font-size:10px;margin:8px 0 0;letter-spacing:1px;text-transform:uppercase}
+.empty{color:var(--muted);padding:8px;font-size:12px;letter-spacing:1px}
+
+/* ---- JULIAN CASABLANCAS ---- */
+#julian{
+  position:fixed;bottom:24px;right:24px;z-index:200;
+  cursor:pointer;width:88px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.julian-svg{
+  width:88px;height:auto;
+  transition:transform .1s;
+  filter:drop-shadow(3px 3px 0 rgba(192,57,43,.35));
+}
+#julian:hover .julian-svg{transform:scale(1.05) translateY(-3px)}
+#julian:active .julian-svg{transform:scale(0.94)}
+
+#julian-bubble{
+  position:absolute;
+  bottom:148px;right:0;
+  background:var(--cream);
+  color:#0f0d0a;
+  font-family:'Special Elite',serif;
+  font-size:10px;
+  padding:8px 10px;
+  border:2px solid #0f0d0a;
+  max-width:140px;
+  line-height:1.5;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  display:none;
+  border-radius:3px 3px 0 3px;
+  box-shadow:3px 3px 0 rgba(0,0,0,.55);
+}
+#julian-bubble.show{display:block;animation:bubble-pop .15s ease-out}
+@keyframes bubble-pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+#julian-bubble::after{
+  content:'';
+  position:absolute;bottom:-10px;right:10px;
+  border:5px solid transparent;border-top-color:#0f0d0a;
+}
+.julian-label{
+  font-family:'Special Elite',serif;
+  font-size:9px;color:var(--muted);
+  letter-spacing:1.5px;text-align:center;margin-top:4px;text-transform:uppercase;
+}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:600px){
+  .tier{grid-template-columns:55px 1fr}
+  .tier-label{font-size:30px}
+  .song{font-size:11px}
+  .cover{width:36px;height:36px}
+  .meta{max-width:140px}
+  .progress{margin-left:0;width:100%}
+  #julian{right:12px;bottom:12px;width:70px}
+  .julian-svg{width:70px}
+  #julian-bubble{font-size:9px;max-width:115px}
+}
+@media print{.more,.ov,.bar,.vol,.net,#julian{display:none}}
+</style>
+</head>
+<body>
+
+<div class="top-strip"></div>
+
+<!-- Julian Casablancas — toon ink-line style -->
+<div id="julian" title="Julian Casablancas">
+  <svg class="julian-svg" viewBox="0 0 100 178" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <!-- Ground shadow -->
+    <ellipse cx="50" cy="175" rx="27" ry="4" fill="#0a0806" opacity=".6"/>
+    <!-- Leather jacket body -->
+    <path d="M12,130 C8,158 10,174 10,174 L90,174 C90,174 92,158 88,130 C74,146 60,142 50,152 C40,142 26,146 12,130Z" fill="#181410" stroke="#2a2218" stroke-width="1.5"/>
+    <!-- Jacket lapels -->
+    <path d="M50,140 L35,168" stroke="#262018" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M50,140 L65,168" stroke="#262018" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Shoulder seams -->
+    <path d="M18,135 C22,126 32,122" stroke="#2e2820" stroke-width="2" stroke-linecap="round"/>
+    <path d="M82,135 C78,126 68,122" stroke="#2e2820" stroke-width="2" stroke-linecap="round"/>
+    <!-- Neck -->
+    <path d="M43,116 Q41,126 43,132 L57,132 Q59,126 57,116Z" fill="#C09070" stroke="#A07050" stroke-width="1"/>
+    <!-- Head -->
+    <path d="M22,82 C20,52 24,40 50,38 C76,40 80,52 78,82 C80,106 72,120 50,122 C28,120 20,106 22,82Z" fill="#C09070"/>
+    <!-- Hair mass -->
+    <path d="M22,82 C18,55 20,24 30,14 C40,5 60,5 70,14 C80,24 82,55 78,82 C68,56 56,52 50,54 C44,52 32,56 22,82Z" fill="#160C04"/>
+    <!-- Hair strands (thick brush-like) -->
+    <path d="M25,20 C20,34 22,54 24,66" stroke="#160C04" stroke-width="8" stroke-linecap="round"/>
+    <path d="M50,12 C47,30 48,48 50,62" stroke="#160C04" stroke-width="10" stroke-linecap="round"/>
+    <path d="M75,20 C80,34 78,54 76,66" stroke="#160C04" stroke-width="8" stroke-linecap="round"/>
+    <path d="M36,11 C33,26 34,46 36,58" stroke="#160C04" stroke-width="6" stroke-linecap="round"/>
+    <path d="M64,11 C67,26 66,46 64,58" stroke="#160C04" stroke-width="6" stroke-linecap="round"/>
+    <!-- SUNGLASSES — the iconic feature -->
+    <rect x="16" y="70" width="28" height="17" rx="2" fill="#0a0a0a" stroke="#222" stroke-width="1.5"/>
+    <rect x="56" y="70" width="28" height="17" rx="2" fill="#0a0a0a" stroke="#222" stroke-width="1.5"/>
+    <line x1="44" y1="78" x2="56" y2="78" stroke="#1a1a1a" stroke-width="3"/>
+    <line x1="16" y1="78" x2="10" y2="76" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="84" y1="78" x2="90" y2="76" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Glasses frame highlight -->
+    <path d="M18,72 L41,72" stroke="#2e2e2e" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M59,72 L82,72" stroke="#2e2e2e" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Nose -->
+    <path d="M46,92 C43,100 46,107 50,108 C54,107 57,100 54,92" stroke="#96644A" stroke-width="2" stroke-linecap="round"/>
+    <!-- Mouth — slight smirk -->
+    <path d="M38,113 C46,120 56,119 64,113" stroke="#783222" stroke-width="3" stroke-linecap="round"/>
+    <!-- 5 o'clock shadow -->
+    <circle cx="34" cy="102" r="1.2" fill="#A07050" opacity=".5"/>
+    <circle cx="37" cy="108" r="1" fill="#A07050" opacity=".45"/>
+    <circle cx="41" cy="112" r="1" fill="#A07050" opacity=".4"/>
+    <circle cx="66" cy="102" r="1.2" fill="#A07050" opacity=".5"/>
+    <circle cx="63" cy="108" r="1" fill="#A07050" opacity=".45"/>
+    <circle cx="59" cy="112" r="1" fill="#A07050" opacity=".4"/>
+  </svg>
+  <audio id="julian-audio" src="audio/Julian Casablancas se enoja con el público argentino (mp3cut.net).mp3" preload="auto"></audio>
+</div>
+
+<header>
+  <h1 class="header-name">THE<br><em>STROKES</em></h1>
+  <div class="header-desc">
+    <span class="header-label">TIER LIST</span>
+    <div class="header-rule"></div>
+  </div>
+  <p class="header-sub">7 discos · 75 canciones · no hay excusas</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <button id="reset">↺ Reiniciar</button>
+    <button id="export">↓ Exportar .txt</button>
+    <button id="print">⎙ Imprimir</button>
+    <label class="vol" title="Volumen">Vol<input id="vol" type="range" min="0" max="1" step="0.05"></label>
+    <span class="net" id="net"></span>
+    <span class="progress" id="progress">0 / 75 clasificadas</span>
+  </div>
+  <section id="tiers"></section>
+  <h2>Canciones pendientes</h2>
+  <div class="filters">
+    <input id="search" type="search" placeholder="Buscar canción...">
+    <select id="album"><option value="">Todos los discos</option></select>
+  </div>
+  <div class="pool" id="pool" data-drop="pool"></div>
+  <p class="hint">Tocá para escuchar preview · Arrastrá para rankear · Esc para parar · En celular usá ⋮</p>
+</main>
+
+<script src="previews.js"></script>
+<script>
+const albums = [
+["Is This It",["Is This It","The Modern Age","Soma","Barely Legal","Someday","Alone, Together","Last Nite","Hard to Explain","New York City Cops","Trying Your Luck","Take It or Leave It"]],
+["Room on Fire",["What Ever Happened?","Reptilia","Automatic Stop","12:51","You Talk Way Too Much","Between Love & Hate","Meet Me in the Bathroom","Under Control","The Way It Is","The End Has No End","I Can't Win"]],
+["First Impressions of Earth",["You Only Live Once","Juicebox","Heart in a Cage","Razorblade","On the Other Side","Vision of Division","Ask Me Anything","Electricityscape","Killing Lies","Fear of Sleep","15 Minutes","Ize of the World","Evening Sun","Red Light"]],
+["Angles",["Machu Picchu","Under Cover of Darkness","Two Kinds of Happiness","You're So Right","Taken for a Fool","Games","Call Me Back","Gratisfaction","Metabolism","Life Is Simple in the Moonlight"]],
+["Comedown Machine",["Tap Out","All the Time","One Way Trigger","Welcome to Japan","80's Comedown Machine","50/50","Slow Animals","Partners in Crime","Chances","Happy Ending","Call It Fate, Call It Karma"]],
+["The New Abnormal",["The Adults Are Talking","Selfless","Brooklyn Bridge to Chorus","Bad Decisions","Eternal Summer","At the Door","Why Are Sundays So Depressing","Not the Same Anymore","Ode to the Mets"]],
+["Reality Awaits",["Psycho Shit","Dine N'Dash","Lonely in the Future","Falling out of Love","Going to Babble On","Going Shopping","Liar's Remorse","The Fruits of Conquest","Tyrants of the Mellow Moon"]]
+];
+const tiers=[["S","Obras maestras"],["A","Excelentes"],["B","Muy buenos"],["C","Zafan"],["D","Los más flojos"]];
+const hues=[10,200,30,285,335,150,50];
+const all=albums.flatMap(([album,songs],i)=>songs.map(song=>({song,album,id:album+"::"+song,h:hues[i]})));
+
+/* ---------- Guardado ---------- */
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const key="strokes-tierlist-v1";
+let state=store.get(key)||{};
+function save(){store.set(key,state)}
+
+/* ---------- Portadas y previews ---------- */
+const slug=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const coverUrl=album=>`covers/${slug(album)}.jpg`;
+const PREVIEWS=window.STROKES_PREVIEWS||{};
+const EXTRA_KEY="strokes-previews-extra";
+const extra=store.get(EXTRA_KEY)||{};
+try{localStorage.removeItem("strokes-itunes-v1");localStorage.removeItem("strokes-itunes-v2")}catch{}
+const norm=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s*[\(\[][^\)\]]*[\)\]]/g,"").replace(/\s+-\s+.*$/,"").replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
+const ARTIST=norm("The Strokes");
+
+let jsonpN=0;
+function jsonp(url){return new Promise((resolve,reject)=>{
+ const cb="__itunes"+(++jsonpN)+"_"+Date.now(),s=document.createElement("script");
+ const done=()=>{clearTimeout(t);window[cb]=()=>{};s.remove()};
+ const t=setTimeout(()=>{done();reject(new Error("timeout"))},10000);
+ window[cb]=d=>{done();resolve(d)};s.onerror=()=>{done();reject(new Error("network"))};
+ s.src=url+"&callback="+cb;document.head.append(s);
+})}
+let useJsonp=false;
+async function itunes(path,params){
+ const url=`https://itunes.apple.com/${path}?`+new URLSearchParams(params);
+ if(!useJsonp){
+  let r;try{r=await fetch(url)}catch{useJsonp=true}
+  if(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+ }
+ return jsonp(url);
+}
+const cachedPreview=x=>PREVIEWS[x.id]||extra[x.id]||null;
+async function findPreview(x){
+ const n=norm(x.song),na=norm(x.album);
+ const score=t=>{const tn=norm(t.trackName);return (tn===n?4:tn.startsWith(n)?2:0)+(norm(t.collectionName).startsWith(na)?1:0)};
+ for(const country of ["US","GB"]){
+  const r=await itunes("search",{term:"The Strokes "+x.song,media:"music",entity:"song",limit:50,country});
+  const best=(r.results||[]).filter(t=>t.previewUrl&&norm(t.artistName)===ARTIST&&score(t)>=2).sort((a,b)=>score(b)-score(a))[0];
+  if(best){extra[x.id]=best.previewUrl;store.set(EXTRA_KEY,extra);return best.previewUrl}
+ }
+ return null;
+}
+
+/* ---------- Audio ---------- */
+const audio=new Audio();audio.preload="auto";
+let playingId=null,playState="";
+const volEl=document.getElementById("vol");
+audio.volume=volEl.value=store.get("strokes-vol")??0.8;
+volEl.addEventListener("input",()=>{audio.volume=+volEl.value;store.set("strokes-vol",+volEl.value)});
+function setPlay(id,st){
+ playingId=id;playState=st;
+ document.querySelectorAll(".song").forEach(el=>{const on=el.dataset.id===id;
+  el.classList.toggle("playing",on&&st==="playing");el.classList.toggle("loading",on&&st==="loading");
+  if(!on)el.querySelector(".bar i").style.width="0"});
+}
+function stop(){audio.pause();setPlay(null,"")}
+function start(x,url){
+ setPlay(x.id,"loading");audio.src=url;
+ audio.play().then(()=>{if(playingId===x.id)setPlay(x.id,"playing")}).catch(err=>{
+  if(playingId!==x.id)return;stop();
+  toast(err&&err.name==="NotAllowedError"?"El navegador bloqueó el audio: tocá la canción de nuevo.":"No se pudo reproducir el preview.");
+ });
+}
+async function togglePlay(x){
+ closeMenu();
+ if(playingId===x.id){stop();return}
+ audio.pause();
+ const url=cachedPreview(x);
+ if(url){start(x,url);return}
+ setPlay(x.id,"loading");
+ let found=null,failed=false;try{found=await findPreview(x)}catch{failed=true}
+ if(playingId!==x.id)return;
+ if(!found){stop();toast(failed?"iTunes está limitando pedidos: probá de nuevo en unos segundos.":`No encontré un preview de "${x.song}" en iTunes.`);return}
+ start(x,found);
+}
+audio.addEventListener("timeupdate",()=>{const b=document.querySelector(".song.playing .bar i");if(b&&audio.duration)b.style.width=(audio.currentTime/audio.duration*100)+"%"});
+audio.addEventListener("ended",()=>stop());
+
+/* ---------- Tier menu ---------- */
+const menu=document.createElement("div");menu.className="tier-menu";document.body.append(menu);
+let menuFor=null;
+function openMenu(x,btn){
+ if(menuFor===x.id){closeMenu();return}
+ menuFor=x.id;menu.innerHTML="";
+ [...tiers.map(([t])=>[t,t]),["P","Pendientes"]].forEach(([t,label])=>{
+  const b=document.createElement("button");b.type="button";b.dataset.t=t;b.textContent=label;
+  if((state[x.id]||"P")===t)b.classList.add("cur");
+  b.onclick=e=>{e.stopPropagation();if(t==="P")delete state[x.id];else state[x.id]=t;save();closeMenu();render()};
+  menu.append(b);
+ });
+ menu.classList.add("open");
+ const r=btn.getBoundingClientRect(),m=menu.getBoundingClientRect();
+ let left=Math.max(8,Math.min(r.right-m.width,innerWidth-m.width-8)),top=r.bottom+6;
+ if(top+m.height>innerHeight-8)top=r.top-m.height-6;
+ menu.style.left=left+scrollX+"px";menu.style.top=top+scrollY+"px";
+}
+function closeMenu(){menu.classList.remove("open");menuFor=null}
+document.addEventListener("click",e=>{if(!menu.contains(e.target)&&!e.target.closest(".more"))closeMenu()});
+addEventListener("resize",closeMenu);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();stop()}});
+const toastEl=document.createElement("div");toastEl.className="toast";document.body.append(toastEl);let toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove("show"),3500)}
+
+/* ---------- Render ---------- */
+const tiersEl=document.getElementById("tiers"),pool=document.getElementById("pool");
+const ICONS='<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><i class="spin"></i>';
+const initials=a=>a.split(/\s+/).filter(w=>/^[A-Z0-9]/.test(w)).map(w=>w[0]).join("").slice(0,3);
+function render(){
+ tiersEl.innerHTML="";
+ tiers.forEach(([id,label])=>{
+  const row=document.createElement("div");row.className="tier";row.dataset.tier=id;
+  const lab=document.createElement("div");lab.className="tier-label";lab.textContent=id;
+  const content=document.createElement("div");content.className="tier-content";content.dataset.drop=id;
+  const items=all.filter(x=>state[x.id]===id);
+  if(!items.length){const e=document.createElement("span");e.className="empty";e.textContent=label+" — soltá canciones acá";content.append(e)}
+  items.forEach(x=>content.append(makeSong(x)));
+  row.append(lab,content);tiersEl.append(row);
+ });
+ renderPool();document.getElementById("progress").textContent=`${Object.keys(state).length} / ${all.length} clasificadas`;
+}
+const missingCovers=new Set();
+function setCover(cover,album){
+ const img=new Image();img.alt="";img.draggable=false;
+ img.onerror=()=>{img.remove();if(missingCovers.has(album))return;missingCovers.add(album);
+  document.getElementById("net").textContent=`Faltan ${missingCovers.size} portada(s) — corré: node descargar-portadas.mjs`};
+ img.src=coverUrl(album);cover.prepend(img);
+}
+function makeSong(x){
+ const el=document.createElement("div");el.className="song";el.draggable=true;el.dataset.id=x.id;el.dataset.album=x.album;
+ if(x.id===playingId&&playState)el.classList.add(playState);
+ el.title="Tocá para escuchar · arrastrá para clasificar";
+ el.innerHTML=`<div class="cover" style="--h:${x.h}"><span class="ph">${initials(x.album)}</span><span class="ov">${ICONS}</span></div>`+
+  `<div class="meta"><span class="t">${escapeHtml(x.song)}</span><small>${escapeHtml(x.album)}</small></div>`+
+  `<button class="more" type="button" title="Mover a otro tier" aria-label="Mover a otro tier">⋮</button><div class="bar"><i></i></div>`;
+ setCover(el.querySelector(".cover"),x.album);
+ el.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",x.id);e.dataTransfer.effectAllowed="move";el.classList.add("dragging");closeMenu()});
+ el.addEventListener("dragend",()=>el.classList.remove("dragging"));
+ el.addEventListener("click",()=>togglePlay(x));
+ el.querySelector(".more").addEventListener("click",e=>{e.stopPropagation();openMenu(x,e.currentTarget)});
+ return el;
+}
+function renderPool(){
+ pool.innerHTML="";
+ const q=document.getElementById("search").value.toLowerCase(),a=document.getElementById("album").value;
+ const pending=all.filter(x=>!state[x.id]&&x.song.toLowerCase().includes(q)&&(!a||x.album===a));
+ if(!pending.length){pool.innerHTML='<span class="empty">No hay canciones pendientes con este filtro.</span>';return}
+ pending.forEach(x=>pool.append(makeSong(x)));
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.addEventListener("dragover",e=>{const target=e.target.closest("[data-drop]");if(target){e.preventDefault();target.classList.add("over")}});
+document.addEventListener("dragleave",e=>{const target=e.target.closest("[data-drop]");if(target)target.classList.remove("over")});
+document.addEventListener("drop",e=>{const target=e.target.closest("[data-drop]");if(!target)return;e.preventDefault();target.classList.remove("over");const id=e.dataTransfer.getData("text/plain");if(!all.some(x=>x.id===id))return;if(target.dataset.drop==="pool")delete state[id];else state[id]=target.dataset.drop;save();render()});
+document.getElementById("search").addEventListener("input",renderPool);
+document.getElementById("album").addEventListener("change",renderPool);
+albums.forEach(([a])=>{const o=document.createElement("option");o.value=a;o.textContent=a;document.getElementById("album").append(o)});
+document.getElementById("reset").onclick=()=>{if(confirm("¿Seguro que querés borrar toda tu tierlist?")){state={};save();render()}};
+document.getElementById("export").onclick=()=>{const lines=tiers.map(([id,label])=>`${id} — ${label}\n`+all.filter(x=>state[x.id]===id).map(x=>`- ${x.song} (${x.album})`).join("\n")).join("\n\n");const blob=new Blob([lines+"\n\nPendientes: "+all.filter(x=>!state[x.id]).map(x=>x.song).join(", ")],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mi-tierlist-the-strokes.txt";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("print").onclick=()=>window.print();
+render();
+
+/* ---------- Julian Casablancas ---------- */
+(function(){
+  const julian = document.getElementById("julian");
+  const bubble = document.getElementById("julian-bubble");
+  const julianaudio = document.getElementById("julian-audio");
+  let showing = false, timer;
+  julian.addEventListener("click", function(){
+    julianaudio.currentTime = 0;
+    julianaudio.play().catch(()=>{});
+    showing = !showing;
+    bubble.classList.toggle("show", showing);
+    clearTimeout(timer);
+    if(showing){
+      timer = setTimeout(()=>{ showing = false; bubble.classList.remove("show"); }, 3500);
+    }
+  });
+})();
+</script>
+</body>
+</html>
